@@ -26,6 +26,13 @@ def course(canvas, course_id, course_name, assignment_to_correct=None, workflow_
         try:
             assignment = sub.assignment
             if should_grade(sub, sub.assignment, users_to_skip, config):
+                if assignment["name"] not in config["assignment_folders"]:
+                    current_app.logger.error(
+                        f"Skipping {assignment['name']} in {course_name}: "
+                        "no entry in assignment_folders"
+                    )
+                    continue
+
                 # test
                 CM = DbwebbManager(course_name, assignment, sub, config)
                 result = CM.test()
