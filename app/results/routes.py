@@ -104,16 +104,17 @@ def browse_files(req_path):
             file_content = "Can only display text files!"
             file_extention = "txt"
 
+        # Number source lines before converting ANSI log output into HTML.
+        line_numbers = range(1, len(file_content.splitlines()) + 1)
         if file_extention == "txt":
             conv = Ansi2HTMLConverter(inline=True, linkify=True)
             file_content = conv.convert(file_content, full=False)
             is_log_file = True
 
-        nr_of_lines = file_content.count("\n")
         return render_template(
             'browse.html', previous_directory=previous_directory,
             file_type=file_extention, file_content=file_content,
-            link_content=link_content, is_log_file=is_log_file, nr_of_lines=nr_of_lines)
+            link_content=link_content, is_log_file=is_log_file, line_numbers=line_numbers)
 
 
     # Show directory contents

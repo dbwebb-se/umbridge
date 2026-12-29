@@ -101,7 +101,7 @@
 
         {% if file_content %}
         <div class="line-numbers">
-            {% for line in range(nr_of_lines) %}
+            {% for line in line_numbers %}
             <span class="line">{{ line }} |</span>
             {% endfor %}
         </div>
